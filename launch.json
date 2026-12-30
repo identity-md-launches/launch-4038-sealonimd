@@ -1,0 +1,24 @@
+{
+  "kind": "custom_token",
+  "token": {
+    "contract": "SealOnImd",
+    "name": "SealOnImd",
+    "symbol": "SEAL",
+    "decimals": 18,
+    "constructorArgs": [],
+    "totalSupply": "1000000000000000000000000000"
+  },
+  "contracts": [],
+  "pool": {
+    "pairedCurrency": "0xd34a99bc0f67ae1bbd63c660e6d0b0dd03e263b7",
+    "fee": 12500,
+    "tickSpacing": 60,
+    "initialPrice": "79228162514264337593543950336"
+  },
+  "economics": {
+    "poolBps": 8000,
+    "initialMarketCapWei": "12086000000000000000000",
+    "remainderTo": "0xfa04f15c8c5b9c8d6b80c968dc0523365c623db3"
+  },
+  "notes": "SealOnImd (src/SealOnImd.sol) is the only contract in this launch: a fixed-supply OpenZeppelin 5.4.0 ERC-20 named SealOnImd with symbol SEAL and 18 decimals. Its constructor takes no arguments and mints 1,000,000,000 SEAL (1000000000000000000000000000 minor units) once to msg.sender, which is the launch factory; nothing can mint afterwards. Transfers deliver the full amount: there is no fee, burn, rebase, pause, blacklist, owner, upgrade path or other privileged function, and the token takes no launch addresses because it exempts nobody. There are no application contracts, no linked libraries and no initialization calls. The pool pairs SEAL with IMD (0xd34a99bc0f67ae1bbd63c660e6d0b0dd03e263b7) at the launch policy's 1.25% fee with tick spacing 60. pool.initialPrice is provenance only: the deployer derives the opening price from economics.initialMarketCapWei (12,086 IMD for the whole supply), the supply and the token's address. 80% of the supply seeds the pool and the rest of the requester's share goes to economics.remainderTo."
+}
